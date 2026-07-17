@@ -13,7 +13,7 @@ export default function GrapesPage() {
       <AppBar showBack backHref="/learn" crumb="Grapes" />
 
       <div className="byo-detailhero">
-        <Illustration name="pour-white" alt="Pouring a glass of white wine" priority />
+        <Illustration name="grape_variety_01" variant="cutout" alt="Bunch of grapes" priority />
       </div>
 
       <div style={{marginBottom: 18}}>

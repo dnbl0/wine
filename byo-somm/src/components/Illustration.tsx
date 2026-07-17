@@ -15,7 +15,22 @@ export type IllustrationName =
   | 'flight'
   | 'notes'
   | 'toast'
-  | 'vineyard';
+  | 'vineyard'
+  | 'wine-glass'
+  | 'grape_variety_01'
+  | 'grape_variety_02'
+  | 'grape_variety_03'
+  | 'grape_variety_04'
+  | 'grape_variety_05'
+  | 'grape_variety_06'
+  | 'food_pairing_01'
+  | 'food_pairing_02'
+  | 'food_pairing_03'
+  | 'food_pairing_04'
+  | 'food_pairing_05'
+  | 'food_pairing_06'
+  | 'food_pairing_07'
+  | 'food_pairing_08';
 
 /**
  * Hand-drawn brand illustrations. `sage` renders the full artwork on its

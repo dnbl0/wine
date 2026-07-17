@@ -7,7 +7,7 @@ import {WineCard} from '@/components/WineCard';
 import {grapes, getGrape} from '@/data/grapes';
 import {winesOfGrape} from '@/data/wines';
 import {TYPE_LABEL} from '@/data/types';
-import {artForType} from '@/lib/art';
+import {artForGrape} from '@/lib/art';
 
 export function generateStaticParams() {
   return grapes.map((g) => ({slug: g.slug}));
@@ -35,7 +35,7 @@ export default async function GrapeDetailPage({
       <AppBar showBack backHref="/learn/grapes" crumb={TYPE_LABEL[grape.type]} />
 
       <div className="byo-detailhero">
-        <Illustration name={artForType(grape.type)} alt={grape.name} priority />
+        <Illustration name={artForGrape(grape.slug)} variant="cutout" alt={grape.name} priority />
       </div>
 
       <div style={{marginBottom: 4}}>

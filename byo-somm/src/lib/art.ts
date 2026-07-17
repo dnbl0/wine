@@ -18,3 +18,25 @@ export function artForType(type: WineType): IllustrationName {
       return 'swirl';
   }
 }
+
+/** Pick a grape-specific illustration. 6 illustrations for 8 grapes. */
+export function artForGrape(slug: string): IllustrationName {
+  switch (slug) {
+    case 'shiraz':
+      return 'grape_variety_01';
+    case 'cabernet-sauvignon':
+      return 'grape_variety_02';
+    case 'pinot-noir':
+      return 'grape_variety_03';
+    case 'grenache':
+      return 'grape_variety_04';
+    case 'chardonnay':
+    case 'semillon':
+      return 'grape_variety_05';
+    case 'riesling':
+    case 'sauvignon-blanc':
+      return 'grape_variety_06';
+    default:
+      return 'grape_variety_01';
+  }
+}

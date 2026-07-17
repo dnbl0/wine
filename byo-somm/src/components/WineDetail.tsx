@@ -4,6 +4,7 @@ import {useState} from 'react';
 import {Text} from '@astryxdesign/core/Text';
 import {useCellar} from '@/lib/useCellar';
 import {useToast} from '@/components/ToastProvider';
+import {Illustration} from '@/components/Illustration';
 import {StarRating} from '@/components/StarRating';
 import {Tag} from '@/components/Tag';
 import {BookmarkIcon} from '@/components/icons';
@@ -76,6 +77,12 @@ export function WineDetail({wine}: {wine: Wine}) {
                 <Tag key={p} label={p} color="green" />
               ))}
             </div>
+            <Illustration
+              name="food_pairing_06"
+              variant="cutout"
+              alt=""
+              className="byo-card-art"
+            />
           </>
         ) : null}
       </div>

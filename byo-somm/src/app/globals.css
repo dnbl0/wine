@@ -7,48 +7,401 @@
 @import "../theme/byoSomm.css";
 
 :root {
-  /* Force light so Astryx light-dark() tokens never flip to dark on
-     OS dark mode (the app is intentionally a single light theme). */
   color-scheme: light;
 
-  /* Brand palette — fresh, punchy greens + warm cream */
-  --byo-sage: #c4d0b8; /* soft sage */
+  /* ══════════════════════════════════════════════════════════════
+     PRIMITIVE TOKENS — atomic values with no semantic meaning
+     ══════════════════════════════════════════════════════════════ */
+
+  /* ── Colour palette ──────────────────────────────────────── */
+  --byo-sage: #c4d0b8;
   --byo-sage-deep: #a9b89b;
   --byo-sage-soft: #d7e0cc;
-  --byo-emerald: #058165; /* deep primary (white text = AA) */
-  --byo-mint: #18de8a; /* bright pop */
-  --byo-lime: #a4ec04; /* electric accent */
-  --byo-gold-soft: #f0d9a6; /* warm cream block */
-  --byo-cream: #f2f5ec; /* page canvas (whisper of sage) */
-  --byo-paper: #ffffff; /* cards */
+  --byo-emerald: #058165;
+  --byo-mint: #18de8a;
+  --byo-lime: #a4ec04;
+  --byo-gold-soft: #f0d9a6;
+  --byo-cream: #f2f5ec;
+  --byo-paper: #ffffff;
   --byo-ink: #0a0a0a;
-  --byo-muted: #4f5a4c; /* AA on cream + paper */
-  --byo-illus-bg: #9aa898; /* baked background of the sage illustrations */
-  --byo-emerald-text: #046049; /* darkened emerald that clears AA on cream */
+  --byo-muted: #4f5a4c;
+  --byo-illus-bg: #9aa898;
+  --byo-emerald-text: #046049;
 
-  /* Back-compat aliases (older rules) mapped to the new palette */
   --byo-wine: var(--byo-emerald);
   --byo-wine-ink: var(--byo-emerald);
   --byo-gold: var(--byo-lime);
   --byo-rose: var(--byo-mint);
 
-  /* Chunky sticker aesthetic */
-  --byo-outline: 2.5px;
-  --byo-outline-color: #0a0a0a;
-  --byo-shadow-color: #0a0a0a;
-  --byo-shadow: 5px 5px 0 var(--byo-shadow-color);
-  --byo-shadow-sm: 3px 3px 0 var(--byo-shadow-color);
-  --byo-shadow-lg: 8px 8px 0 var(--byo-shadow-color);
+  /* ── Spacing scale (4px base + off-scale values used in app) ─ */
+  --byo-space-0: 0px;
+  --byo-space-1: 4px;
+  --byo-space-2: 8px;
+  --byo-space-3: 12px;
+  --byo-space-4: 16px;
+  --byo-space-5: 20px;
+  --byo-space-6: 24px;
+  --byo-space-7: 28px;
+  --byo-space-8: 32px;
+  --byo-space-9: 36px;
+  --byo-space-10: 40px;
+  --byo-space-11: 44px;
+  --byo-space-12: 48px;
+  --byo-space-14: 56px;
+  --byo-space-15: 60px;
+  --byo-space-16: 64px;
 
-  --byo-app-width: 412px;
-  --byo-app-height: 880px;
-  --byo-status-height: 46px;
-  --byo-nav-height: 76px;
+  --byo-space-px: 1px;
+  --byo-space-2px: 2px;
+  --byo-space-3px: 3px;
+  --byo-space-5px: 5px;
+  --byo-space-6px: 6px;
+  --byo-space-10px: 10px;
+  --byo-space-14px: 14px;
+  --byo-space-18: 18px;
+  --byo-space-22: 22px;
+  --byo-space-26: 26px;
+  --byo-space-30: 30px;
+  --byo-space-46: 46px;
+  --byo-space-54: 54px;
+  --byo-space-58: 58px;
+  --byo-space-60: 60px;
+  --byo-space-68: 68px;
+  --byo-space-76: 76px;
+  --byo-space-78: 78px;
+  --byo-space-84: 84px;
+  --byo-space-108: 108px;
+  --byo-space-116: 116px;
+  --byo-space-150: 150px;
+  --byo-space-158: 158px;
+  --byo-space-176: 176px;
+  --byo-space-186: 186px;
+  --byo-space-188: 188px;
+  --byo-space-200: 200px;
+  --byo-space-208: 208px;
+  --byo-space-210: 210px;
+  --byo-space-320: 320px;
+  --byo-space-360: 360px;
+  --byo-space-412: 412px;
+  --byo-space-460: 460px;
+  --byo-space-480: 480px;
+  --byo-space-720: 720px;
+  --byo-space-880: 880px;
+
+  /* ── Border & outline ────────────────────────────────────── */
+  --byo-border-thick: 2.5px;
+  --byo-border: 2px;
+  --byo-border-width-default: 2px;
+  --byo-border-width-thick: 2.5px;
+  --byo-border-style: solid;
+
+  /* ── Border radius ───────────────────────────────────────── */
+  --byo-radius-full: 999px;
+  --byo-radius-container: 20px;
+  --byo-radius-element: 14px;
+  --byo-radius-round: 50%;
+  --byo-radius-sm: 12px;
+  --byo-radius-xs: 10px;
+  --byo-radius-6px: 6px;
+  --byo-radius-circle: 50%;
+  --byo-radius-pill: 999px;
+
+  /* ── Shadow offsets ──────────────────────────────────────── */
+  --byo-shadow-offset: 5px;
+  --byo-shadow-offset-sm: 3px;
+  --byo-shadow-offset-lg: 8px;
+
+  /* ── Duration / easing ───────────────────────────────────── */
+  --byo-duration-fast: 120ms;
+  --byo-duration-normal: 140ms;
+  --byo-duration-medium: 160ms;
+  --byo-duration-slow: 180ms;
+  --byo-duration-200: 200ms;
+  --byo-duration-220: 220ms;
+  --byo-duration-460: 460ms;
+  --byo-duration-800: 800ms;
+  --byo-duration-instant: var(--byo-duration-fast);
+  --byo-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --byo-ease-rise: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Typography primitives ────────────────────────────────── */
+
+  /* Font family */
+  --byo-font-family-display: Fraunces, Georgia, serif;
+  --byo-font-family-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --byo-font-family-caveat: "Caveat", cursive;
+  --byo-font-family-mono: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Font size */
+  --byo-font-size-10: 10px;
+  --byo-font-size-10p5: 10.5px;
+  --byo-font-size-11: 11px;
+  --byo-font-size-12: 12px;
+  --byo-font-size-12p5: 12.5px;
+  --byo-font-size-13: 13px;
+  --byo-font-size-13p5: 13.5px;
+  --byo-font-size-14: 14px;
+  --byo-font-size-14p5: 14.5px;
+  --byo-font-size-15: 15px;
+  --byo-font-size-15p5: 15.5px;
+  --byo-font-size-16: 16px;
+  --byo-font-size-17: 17px;
+  --byo-font-size-18: 18px;
+  --byo-font-size-19: 19px;
+  --byo-font-size-20: 20px;
+  --byo-font-size-21: 21px;
+  --byo-font-size-22: 22px;
+  --byo-font-size-24: 24px;
+  --byo-font-size-30: 30px;
+  --byo-font-size-32: 32px;
+  --byo-font-size-36: 36px;
+  --byo-font-size-37: 37px;
+
+  /* Font weight */
+  --byo-font-weight-medium: 500;
+  --byo-font-weight-semibold: 600;
+  --byo-font-weight-bold: 700;
+  --byo-font-weight-extrabold: 800;
+
+  /* Line height */
+  --byo-line-height-tight: 1.02;
+  --byo-line-height-heading: 1.05;
+  --byo-line-height-snug: 1.1;
+  --byo-line-height-body: 1.5;
+  --byo-line-height-loose: 1.65;
+
+  /* Letter spacing */
+  --byo-letter-spacing-tight: -0.02em;
+  --byo-letter-spacing-tighter: -0.025em;
+  --byo-letter-spacing-0-01em: -0.01em;
+  --byo-letter-spacing-wide: 0.02em;
+  --byo-letter-spacing-wider: 0.1em;
+  --byo-letter-spacing-widest: 0.16em;
+
+  /* ── Opacity ──────────────────────────────────────────────── */
+  --byo-opacity-subtle: 0.7;
+  --byo-opacity-medium: 0.5;
+  --byo-opacity-heavy: 0.82;
+  --byo-opacity-faint: 0.22;
+  --byo-opacity-92: 0.92;
+
+  /* ══════════════════════════════════════════════════════════════
+     SEMANTIC TOKENS — purpose-based, reference primitives
+     ══════════════════════════════════════════════════════════════ */
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  --byo-page-padding-x: var(--byo-space-18);
+  --byo-page-padding-bottom: calc(var(--byo-nav-height) + var(--byo-space-6));
+  --byo-section-gap: var(--byo-space-26);
+  --byo-section-gap-sm: var(--byo-space-10px);
+  --byo-stack-gap: var(--byo-space-3);
+  --byo-grid-gap: var(--byo-space-14px);
+  --byo-grid-gap-sm: var(--byo-space-3);
+  --byo-space-layout-page: var(--byo-space-18);
+  --byo-space-layout-section: var(--byo-space-26);
+  --byo-space-layout-stack: var(--byo-space-3);
+  --byo-space-layout-grid: var(--byo-space-14px);
+  --byo-space-layout-inset-sm: var(--byo-space-2);
+  --byo-space-layout-inset: var(--byo-space-4);
+  --byo-space-layout-inset-lg: var(--byo-space-5);
+
+  /* ── Surface ─────────────────────────────────────────────── */
+  --byo-surface-shadow: var(--byo-shadow-offset) var(--byo-shadow-offset) var(--byo-space-0) var(--byo-shadow-color);
+  --byo-surface-shadow-sm: var(--byo-shadow-offset-sm) var(--byo-shadow-offset-sm) var(--byo-space-0) var(--byo-shadow-color);
+  --byo-surface-shadow-lg: var(--byo-shadow-offset-lg) var(--byo-shadow-offset-lg) var(--byo-space-0) var(--byo-shadow-color);
+  --byo-surface-border: var(--byo-border-thick) solid var(--byo-shadow-color);
+  --byo-surface-border-sm: var(--byo-border) solid var(--byo-shadow-color);
+  --byo-elevation-shadow-default: var(--byo-surface-shadow);
+  --byo-elevation-shadow-sm: var(--byo-surface-shadow-sm);
+  --byo-elevation-shadow-lg: var(--byo-surface-shadow-lg);
+
+  /* ── Interaction ─────────────────────────────────────────── */
+  --byo-press-transform: translate(var(--byo-space-3px), var(--byo-space-3px));
+  --byo-press-shadow: var(--byo-shadow-offset-sm) var(--byo-shadow-offset-sm) var(--byo-space-0) var(--byo-shadow-color);
+  --byo-lift-transform: translate(calc(var(--byo-space-2px) * -1), calc(var(--byo-space-2px) * -1));
+
+  /* ── Color (semantic) ────────────────────────────────────── */
+  --byo-color-text-default: var(--byo-ink);
+  --byo-color-text-muted: var(--byo-muted);
+  --byo-color-text-on-emerald: #ffffff;
+  --byo-color-text-on-sage: #17201a;
+  --byo-color-text-subtle: #1e2d1e;
+  --byo-color-text-emerald: var(--byo-emerald-text);
+  --byo-color-bg-page: var(--byo-cream);
+  --byo-color-bg-surface: var(--byo-paper);
+  --byo-color-bg-hero: var(--byo-illus-bg);
+  --byo-color-bg-sage-soft: var(--byo-sage-soft);
+  --byo-color-border-default: var(--byo-ink);
+  --byo-color-icon-default: var(--byo-ink);
+  --byo-color-icon-emerald: var(--byo-emerald-text);
+
+  /* ── Typography (semantic) ────────────────────────────────── */
+  --byo-font-size-body: var(--byo-font-size-15);
+  --byo-font-size-body-sm: var(--byo-font-size-14);
+  --byo-font-size-caption: var(--byo-font-size-12);
+  --byo-font-size-micro: var(--byo-font-size-10);
+  --byo-font-size-display: var(--byo-font-size-32);
+  --byo-font-size-heading: var(--byo-font-size-20);
+
+  /* ── Transform ────────────────────────────────────────────── */
+  --byo-transform-press: translate(3px, 3px);
+  --byo-transform-press-y: translateY(1px);
+  --byo-transform-lift: translate(-2px, -2px);
+  --byo-transform-scale-active: scale(1.25);
+  --byo-transform-rotate-4: rotate(-4deg);
+  --byo-transform-rotate-3: rotate(-3deg);
+  --byo-transform-rotate-2: rotate(-2deg);
+
+  /* ══════════════════════════════════════════════════════════════
+     COMPONENT TOKENS — scoped to specific components
+     ══════════════════════════════════════════════════════════════ */
+
+  /* ── Phone frame ─────────────────────────────────────────── */
+  --byo-app-width: var(--byo-space-412);
+  --byo-app-height: var(--byo-space-880);
+  --byo-status-height: var(--byo-space-46);
+  --byo-nav-height: var(--byo-space-76);
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-element: var(--byo-radius-element);
+  --radius-container: var(--byo-radius-container);
+
+  /* ── Nav ─────────────────────────────────────────────────── */
+  --byo-nav-bottom: var(--byo-space-14px);
+  --byo-nav-height-inner: var(--byo-space-60);
+  --byo-nav-gap: var(--byo-space-px);
+  --byo-nav-font-size: 10.5px;
+
+  /* ── Button / CTA ────────────────────────────────────────── */
+  --byo-cta-padding: var(--byo-space-15);
+  --byo-cta-font-size: 15.5px;
+  --byo-cta-radius: var(--byo-space-60);
+
+  /* ── Hero ────────────────────────────────────────────────── */
+  --byo-hero-bleed: calc(var(--byo-space-4) * -1);
+  --byo-hero-bleed-x: calc(var(--byo-space-18) * -1);
+  --byo-hero-art-height: var(--byo-space-188);
+  --byo-hero-art-height-lg: var(--byo-space-210);
+  --byo-hero-art-pos: center 34%;
+
+  /* ── Feature card ────────────────────────────────────────── */
+  --byo-card-min-height: var(--byo-space-158);
+  --byo-card-padding: var(--byo-space-4);
+  --byo-card-title-font-size: 21px;
+  --byo-card-desc-font-size: 12.5px;
+
+  /* ── Category coaster ────────────────────────────────────── */
+  --byo-coaster-padding: var(--byo-space-14px) var(--byo-space-4);
+  --byo-coaster-gap: var(--byo-space-10px);
+  --byo-coaster-badge-size: var(--byo-space-9);
+  --byo-coaster-badge-radius: var(--byo-radius-xs);
+
+  /* ── Suggestion card ─────────────────────────────────────── */
+  --byo-suggestion-min-height: var(--byo-space-140);
+  --byo-suggestion-padding: var(--byo-space-4);
+
+  /* ── Tip ─────────────────────────────────────────────────── */
+  --byo-tip-padding: var(--byo-space-3) var(--byo-space-4);
+  --byo-tip-gap: var(--byo-space-10px);
+  --byo-tip-font-size: var(--byo-space-13);
+
+  /* ── Row ─────────────────────────────────────────────────── */
+  --byo-row-padding: var(--byo-space-3) var(--byo-space-14px);
+  --byo-row-gap: var(--byo-space-3);
+  --byo-row-thumb-size: var(--byo-space-54);
+  --byo-row-dot-size: var(--byo-space-14px);
+
+  /* ── Tags / pills ────────────────────────────────────────── */
+  --byo-tag-padding: var(--byo-space-5px) var(--byo-space-3);
+  --byo-tag-font-size: 12.5px;
+
+  /* ── Setting items ───────────────────────────────────────── */
+  --byo-setting-padding: var(--byo-space-15) var(--byo-space-4);
+
+  /* ── Profile ─────────────────────────────────────────────── */
+  --byo-profile-padding: var(--byo-space-18);
+  --byo-profile-gap: var(--byo-space-4);
+  --byo-profile-avatar-size: var(--byo-space-16);
+
+  /* ── Step (tasting) ──────────────────────────────────────── */
+  --byo-step-padding: var(--byo-space-18);
+  --byo-step-gap: var(--byo-space-14px);
+  --byo-step-num-size: var(--byo-space-10);
+
+  /* ── Accordion ───────────────────────────────────────────── */
+  --byo-ac-padding: var(--byo-space-15) var(--byo-space-4);
+  --byo-ac-body-padding: var(--byo-space-0) var(--byo-space-4) var(--byo-space-4);
+
+  /* ── Toast ───────────────────────────────────────────────── */
+  --byo-toast-padding: var(--byo-space-13) var(--byo-space-18);
+  --byo-toast-gap: var(--byo-space-10px);
+  --byo-toast-font-size: var(--byo-space-14px);
+  --byo-toast-radius: var(--byo-space-60);
+
+  /* ── Viewfinder (scan) ───────────────────────────────────── */
+  --byo-viewfinder-padding: var(--byo-space-5);
+  --byo-viewfinder-corner-size: var(--byo-space-30);
+  --byo-viewfinder-corner-border: var(--byo-space-4px);
+  --byo-viewfinder-corner-offset: var(--byo-space-4);
+
+  /* ── Search ──────────────────────────────────────────────── */
+  --byo-search-padding: var(--byo-space-3) var(--byo-space-4);
+  --byo-search-gap: var(--byo-space-10px);
+
+  /* ── Chip ────────────────────────────────────────────────── */
+  --byo-chip-padding: var(--byo-space-7px) var(--byo-space-14px);
+  --byo-chip-font-size: var(--byo-space-13);
+
+  /* ── Star rating ─────────────────────────────────────────── */
+  --byo-stars-gap: var(--byo-space-3px);
+  --byo-stars-value-margin: var(--byo-space-2);
 }
 
-html,
+html {
+  color-scheme: light;
+  font-family: var(--byo-font-family-body);
+  background-color: var(--byo-color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
 body {
+  margin: 0;
   min-height: 100%;
+  background-color: var(--byo-color-bg-page);
+  color: var(--byo-color-text-default);
+  line-height: var(--byo-line-height-body);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  appearance: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--byo-sage);
+  outline-offset: 2px;
 }
 
 /* Desktop backdrop: the phone floats on a soft emerald wash */
@@ -69,11 +422,11 @@ body {
   width: 100%;
   max-width: var(--byo-app-width);
   height: min(var(--byo-app-height), calc(100dvh - 44px));
-  margin: 22px auto;
-  background: var(--byo-cream);
-  color: var(--byo-ink);
-  border: 5px solid #0a0a0a;
-  border-radius: 46px;
+  margin: var(--byo-space-22) auto;
+  background: var(--byo-color-bg-page);
+  color: var(--byo-color-text-default);
+  border: 5px solid var(--byo-color-border-default);
+  border-radius: var(--byo-space-46);
   box-shadow:
     0 2px 0 3px #1c1c1c,
     0 40px 80px -24px rgba(0, 0, 0, 0.55);
@@ -91,22 +444,22 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 26px;
+  padding: 0 var(--byo-space-26);
   background: var(--byo-statusbar-bg, transparent);
-  color: var(--byo-ink);
-  font-weight: 700;
+  color: var(--byo-color-text-default);
+  font-weight: var(--byo-font-weight-bold);
 }
 .byo-sb-time {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-size: var(--byo-font-size-15);
+  font-weight: var(--byo-font-weight-extrabold);
+  letter-spacing: var(--byo-letter-spacing-wide);
   min-width: 54px;
 }
 .byo-sb-notch {
   width: 108px;
   height: 26px;
-  background: #0a0a0a;
-  border-radius: 999px;
+  background: var(--byo-color-text-default);
+  border-radius: var(--byo-radius-pill);
 }
 .byo-sb-icons {
   display: flex;
@@ -114,7 +467,7 @@ body {
   gap: 6px;
   min-width: 54px;
   justify-content: flex-end;
-  color: var(--byo-ink);
+  color: var(--byo-color-icon-default);
 }
 
 /* ---- Scroll shell -------------------------------------------------------- */
@@ -124,7 +477,7 @@ body {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: var(--byo-cream);
+  background: var(--byo-color-bg-page);
   overflow-y: auto;
   overflow-x: clip;
   scrollbar-width: none;
@@ -134,13 +487,13 @@ body {
 }
 .byo-app-body {
   flex: 1;
-  padding: 0 18px calc(var(--byo-nav-height) + 24px);
+  padding: 0 var(--byo-page-padding-x) calc(var(--byo-nav-height) + var(--byo-space-6));
 }
 
 /* On real phones / narrow screens, go edge-to-edge (no device chrome) */
 @media (max-width: 460px) {
   body {
-    background: var(--byo-cream);
+    background: var(--byo-color-bg-page);
   }
   .byo-device {
     max-width: none;
@@ -168,41 +521,41 @@ body {
 .byo-sticker {
   border: var(--byo-outline) solid var(--byo-outline-color);
   box-shadow: var(--byo-shadow);
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
 }
 .byo-sticker-sm {
   border: var(--byo-outline) solid var(--byo-outline-color);
   box-shadow: var(--byo-shadow-sm);
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
 }
 .byo-outline {
   border: var(--byo-outline) solid var(--byo-outline-color);
 }
 .byo-press {
   transition:
-    transform 130ms ease,
-    box-shadow 130ms ease;
+    transform var(--byo-duration-fast) ease,
+    box-shadow var(--byo-duration-fast) ease;
 }
 .byo-press:active {
-  transform: translate(3px, 3px);
+  transform: var(--byo-transform-press);
   box-shadow: var(--byo-shadow-sm) !important;
 }
 
 /* ---- Floating bottom nav ------------------------------------------------- */
 .byo-nav {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
-  right: 14px;
-  height: 60px;
+  bottom: var(--byo-space-14px);
+  left: var(--byo-space-14px);
+  right: var(--byo-space-14px);
+  height: var(--byo-nav-height-inner);
   display: flex;
   align-items: stretch;
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
   border: var(--byo-outline) solid var(--byo-outline-color);
-  border-radius: 999px;
+  border-radius: var(--byo-radius-pill);
   box-shadow: var(--byo-shadow);
   z-index: 50;
-  padding: 5px;
+  padding: var(--byo-space-5px);
 }
 .byo-nav-item {
   flex: 1;
@@ -211,31 +564,31 @@ body {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  color: var(--byo-muted);
+  color: var(--byo-color-text-muted);
   text-decoration: none;
-  font-size: 10.5px;
-  font-weight: 700;
-  border-radius: 999px;
+  font-size: var(--byo-nav-font-size);
+  font-weight: var(--byo-font-weight-bold);
+  border-radius: var(--byo-radius-pill);
   transition:
-    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    color 140ms ease;
+    transform var(--byo-duration-medium) var(--byo-ease-bounce),
+    color var(--byo-duration-normal) ease;
 }
 .byo-nav-item span {
   line-height: 1;
 }
 .byo-nav-item svg {
-  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform var(--byo-duration-200) var(--byo-ease-bounce);
 }
 .byo-nav-item:active {
-  transform: translateY(1px);
+  transform: var(--byo-transform-press-y);
 }
 .byo-nav-item.is-active {
   background: var(--byo-mint);
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
   border: 2px solid var(--byo-outline-color);
 }
 .byo-nav-item.is-active svg {
-  color: var(--byo-ink);
+  color: var(--byo-color-icon-default);
   transform: translateY(-2px) scale(1.05);
 }
 
@@ -247,10 +600,10 @@ body {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 8px;
-  margin: 0 -18px 16px;
-  padding: 10px 16px 11px;
-  background: color-mix(in srgb, var(--byo-cream) 82%, transparent);
+  gap: var(--byo-space-2);
+  margin: 0 calc(var(--byo-page-padding-x) * -1) var(--byo-space-4);
+  padding: var(--byo-space-10px) var(--byo-page-padding-x) 11px;
+  background: color-mix(in srgb, var(--byo-color-bg-page) 82%, transparent);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: var(--byo-outline) solid var(--byo-outline-color);
@@ -264,11 +617,11 @@ body {
 }
 .byo-wordmark {
   justify-self: center;
-  font-family: "Caveat", cursive;
-  font-weight: 700;
-  font-size: 30px;
+  font-family: var(--byo-font-family-caveat);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-30);
   line-height: 1;
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -278,18 +631,18 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
   border: 2px solid var(--byo-outline-color);
-  border-radius: 999px;
+  border-radius: var(--byo-radius-pill);
   padding: 6px 12px 6px 8px;
   cursor: pointer;
-  color: var(--byo-ink);
-  font-size: 13px;
-  font-weight: 700;
+  color: var(--byo-color-text-default);
+  font-size: var(--byo-font-size-13);
+  font-weight: var(--byo-font-weight-bold);
   box-shadow: var(--byo-shadow-sm);
   transition:
-    transform 130ms ease,
-    box-shadow 130ms ease;
+    transform var(--byo-duration-fast) ease,
+    box-shadow var(--byo-duration-fast) ease;
 }
 .byo-back:active {
   transform: translate(2px, 2px);
@@ -298,13 +651,13 @@ body {
 .byo-pill {
   display: inline-flex;
   align-items: center;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 5px 12px;
-  border-radius: 999px;
+  font-size: var(--byo-font-size-11);
+  font-weight: var(--byo-font-weight-extrabold);
+  padding: var(--byo-space-5px) var(--byo-space-3);
+  border-radius: var(--byo-radius-pill);
   border: 2px solid var(--byo-outline-color);
   background: var(--byo-lime);
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
   white-space: nowrap;
   box-shadow: var(--byo-shadow-sm);
 }
@@ -316,15 +669,15 @@ body {
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 999px;
+  border-radius: var(--byo-radius-pill);
   border: 2px solid var(--byo-outline-color);
   background: var(--byo-lime);
-  color: var(--byo-ink);
+  color: var(--byo-color-icon-default);
   cursor: pointer;
   box-shadow: var(--byo-shadow-sm);
   transition:
-    transform 130ms ease,
-    box-shadow 130ms ease;
+    transform var(--byo-duration-fast) ease,
+    box-shadow var(--byo-duration-fast) ease;
 }
 .byo-searchbtn:active {
   transform: translate(2px, 2px);
@@ -338,24 +691,24 @@ body {
   cursor: pointer;
 }
 .byo-search-result-label {
-  font-weight: 700;
-  font-size: 14.5px;
-  color: var(--byo-ink);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-14p5);
+  color: var(--byo-color-text-default);
 }
 .byo-search-result-group {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--byo-muted);
+  font-size: var(--byo-font-size-12);
+  font-weight: var(--byo-font-weight-semibold);
+  color: var(--byo-color-text-muted);
 }
 
 /* ---- Hero panel (full-bleed, sits under the sticky app bar) --------------- */
 .byo-hero {
   position: relative;
-  margin: -16px -18px 22px;
+  margin: var(--byo-hero-bleed) var(--byo-hero-bleed-x) var(--byo-space-22);
   border: 0;
   border-bottom: var(--byo-outline) solid var(--byo-outline-color);
   border-radius: 0;
-  background: var(--byo-illus-bg);
+  background: var(--byo-color-bg-hero);
   overflow: hidden;
   isolation: isolate;
 }
@@ -365,82 +718,82 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 188px;
+  max-height: var(--byo-hero-art-height);
   object-fit: cover;
-  object-position: center 34%;
+  object-position: var(--byo-hero-art-pos);
 }
 .byo-hero-copy {
   position: relative;
   z-index: 1;
-  padding: 14px 20px 20px;
+  padding: var(--byo-space-14px) var(--byo-space-5) var(--byo-space-5);
   text-align: center;
-  background: var(--byo-illus-bg);
+  background: var(--byo-color-bg-hero);
 }
 .byo-hero-copy .byo-display {
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
 }
 
 /* Display headline */
 .byo-display {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  color: var(--byo-ink);
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-32);
+  line-height: var(--byo-line-height-tight);
+  letter-spacing: var(--byo-letter-spacing-tight);
+  color: var(--byo-color-text-default);
   margin: 0;
 }
 .byo-display-lg {
-  font-size: 37px;
+  font-size: var(--byo-font-size-37);
 }
 .byo-lede {
-  font-size: 15.5px;
-  line-height: 1.5;
-  color: var(--byo-muted);
-  font-weight: 500;
+  font-size: var(--byo-font-size-15p5);
+  line-height: var(--byo-line-height-body);
+  color: var(--byo-color-text-muted);
+  font-weight: var(--byo-font-weight-medium);
   margin: 8px 0 0;
 }
 .byo-lede.on-sage {
-  color: #17201a;
-  font-weight: 600;
+  color: var(--byo-color-text-on-sage);
+  font-weight: var(--byo-font-weight-semibold);
 }
 .byo-eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-size: var(--byo-font-size-12);
+  letter-spacing: var(--byo-letter-spacing-widest);
   text-transform: uppercase;
-  color: var(--byo-emerald-text);
-  font-weight: 800;
+  color: var(--byo-color-text-emerald);
+  font-weight: var(--byo-font-weight-extrabold);
 }
 
 /* ---- Colour-block feature cards ------------------------------------------ */
 .byo-cats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: var(--byo-grid-gap);
 }
 .byo-cat {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 158px;
-  padding: 16px;
+  min-height: var(--byo-card-min-height);
+  padding: var(--byo-card-padding);
   border-radius: var(--radius-container, 20px);
   border: var(--byo-outline) solid var(--byo-outline-color);
   box-shadow: var(--byo-shadow);
   text-decoration: none;
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
   overflow: hidden;
   transition:
-    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 180ms ease;
+    transform var(--byo-duration-slow) var(--byo-ease-bounce),
+    box-shadow var(--byo-duration-slow) ease;
 }
 @media (hover: hover) {
   .byo-cat:hover {
-    transform: translate(-2px, -2px);
+    transform: var(--byo-transform-lift);
     box-shadow: var(--byo-shadow-lg);
   }
   .byo-cat:hover .byo-cat-art {
-    transform: rotate(-2deg) scale(1.06);
+    transform: var(--byo-transform-rotate-2) scale(1.06);
   }
 }
 .byo-cat-wide {
@@ -454,23 +807,33 @@ body {
   width: 116px;
   height: auto;
   z-index: 0;
-  transform: rotate(-4deg);
+  transform: var(--byo-transform-rotate-4);
   pointer-events: none;
-  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform var(--byo-duration-220) var(--byo-ease-bounce);
 }
 .byo-cat-wide .byo-cat-art {
   width: 208px;
   right: 4px;
   bottom: -16px;
-  transform: rotate(-3deg);
+  transform: var(--byo-transform-rotate-3);
+}
+.byo-card-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 80px;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
 }
 .byo-cat-title {
   position: relative;
   z-index: 1;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 1.05;
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-card-title-font-size);
+  line-height: var(--byo-line-height-heading);
   padding-right: 58px;
 }
 .byo-cat-wide .byo-cat-title {
@@ -479,8 +842,8 @@ body {
 .byo-cat-desc {
   position: relative;
   z-index: 1;
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: var(--byo-card-desc-font-size);
+  font-weight: var(--byo-font-weight-bold);
   color: rgba(10, 10, 10, 0.82);
   margin-top: 4px;
   padding-right: 78px;
@@ -503,17 +866,17 @@ body {
 .byo-c-wine,
 .byo-c-emerald {
   background: var(--byo-emerald);
-  color: #fff;
+  color: var(--byo-color-text-on-emerald);
 }
 .byo-c-wine .byo-cat-desc,
 .byo-c-emerald .byo-cat-desc {
-  color: #ffffff;
+  color: var(--byo-color-text-on-emerald);
 }
 .byo-c-rose {
   background: var(--byo-mint);
 }
 .byo-c-cream {
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
 }
 .byo-c-sagesoft {
   background: var(--byo-sage-soft);
@@ -522,7 +885,7 @@ body {
 /* ---- Detail hero (full-bleed under the app bar) -------------------------- */
 .byo-detailhero {
   position: relative;
-  margin: -16px -18px 18px;
+  margin: var(--byo-hero-bleed) var(--byo-hero-bleed-x) var(--byo-space-18);
   border: 0;
   border-bottom: var(--byo-outline) solid var(--byo-outline-color);
   border-radius: 0;
@@ -533,31 +896,31 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 210px;
+  max-height: var(--byo-hero-art-height-lg);
   object-fit: cover;
   object-position: center 38%;
 }
 .byo-detailhero-badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: var(--byo-space-3);
+  left: var(--byo-space-3);
   z-index: 2;
 }
 
 /* ---- Section helpers ----------------------------------------------------- */
 .byo-section {
-  margin-top: 26px;
+  margin-top: var(--byo-space-layout-section);
 }
 .byo-section:first-of-type {
-  margin-top: 10px;
+  margin-top: var(--byo-section-gap-sm);
 }
 .byo-section-title {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.01em;
-  margin-bottom: 12px;
-  color: var(--byo-ink);
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-heading);
+  letter-spacing: var(--byo-letter-spacing-0-01em);
+  margin-bottom: var(--byo-space-3);
+  color: var(--byo-color-text-default);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -565,19 +928,19 @@ body {
 .byo-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--byo-stack-gap);
 }
 .byo-prose {
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: var(--byo-ink);
+  font-size: var(--byo-font-size-15p5);
+  line-height: var(--byo-line-height-loose);
+  color: var(--byo-color-text-default);
 }
 .byo-prose p {
-  margin: 0 0 12px;
-  color: var(--byo-ink);
+  margin: 0 0 var(--byo-space-3);
+  color: var(--byo-color-text-default);
 }
 .byo-mt-lg {
-  margin-top: 22px;
+  margin-top: var(--byo-space-22);
 }
 .byo-center {
   text-align: center;
@@ -592,10 +955,10 @@ body {
 .byo-tag {
   display: inline-flex;
   align-items: center;
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 999px;
+  font-size: var(--byo-tag-font-size);
+  font-weight: var(--byo-font-weight-bold);
+  padding: var(--byo-tag-padding);
+  border-radius: var(--byo-radius-pill);
   border: 2px solid var(--byo-outline-color);
 }
 .byo-tag-green {
@@ -611,40 +974,40 @@ body {
   color: #8f3a1e;
 }
 .byo-tag-neutral {
-  background: var(--byo-paper);
-  color: var(--byo-ink);
+  background: var(--byo-color-bg-surface);
+  color: var(--byo-color-text-default);
 }
 
 /* ---- List rows ----------------------------------------------------------- */
 .byo-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: var(--byo-row-gap);
+  padding: var(--byo-row-padding);
   border-radius: var(--radius-element, 14px);
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
   text-decoration: none;
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
 }
 .byo-row + .byo-row {
-  margin-top: 12px;
+  margin-top: var(--byo-row-gap);
 }
 .byo-row-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  width: var(--byo-row-dot-size);
+  height: var(--byo-row-dot-size);
+  border-radius: var(--byo-radius-circle);
   border: 2px solid var(--byo-outline-color);
   flex-shrink: 0;
 }
 .byo-row-lead {
   flex-shrink: 0;
   display: inline-flex;
-  color: var(--byo-ink);
+  color: var(--byo-color-icon-default);
 }
 .byo-row-thumb {
   flex-shrink: 0;
-  width: 54px;
-  height: 54px;
+  width: var(--byo-row-thumb-size);
+  height: var(--byo-row-thumb-size);
   border-radius: 12px;
   border: 2px solid var(--byo-outline-color);
   background: var(--byo-sage);
@@ -666,17 +1029,17 @@ body {
   gap: 2px;
 }
 .byo-row-title {
-  font-weight: 800;
-  font-size: 15px;
+  font-weight: var(--byo-font-weight-extrabold);
+  font-size: var(--byo-font-size-15);
   line-height: 1.2;
 }
 .byo-row-meta {
-  font-size: 12.5px;
-  color: var(--byo-muted);
-  font-weight: 600;
+  font-size: var(--byo-font-size-12p5);
+  color: var(--byo-color-text-muted);
+  font-weight: var(--byo-font-weight-semibold);
 }
 .byo-row svg {
-  color: var(--byo-ink);
+  color: var(--byo-color-icon-default);
   flex-shrink: 0;
 }
 
@@ -688,10 +1051,10 @@ body {
   border-radius: var(--radius-container, 20px);
   overflow: hidden;
   box-shadow: var(--byo-shadow);
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
 }
 .byo-fact {
-  padding: 14px 16px;
+  padding: var(--byo-space-14px) var(--byo-space-4);
   border-bottom: 2px solid var(--byo-outline-color);
 }
 .byo-fact:nth-child(odd) {
@@ -702,17 +1065,17 @@ body {
   border-right: 0;
 }
 .byo-fact-label {
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-size: var(--byo-font-size-10);
+  letter-spacing: var(--byo-letter-spacing-wider);
   text-transform: uppercase;
-  color: var(--byo-muted);
-  font-weight: 800;
+  color: var(--byo-color-text-muted);
+  font-weight: var(--byo-font-weight-extrabold);
   margin-bottom: 4px;
 }
 .byo-fact-value {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--byo-ink);
+  font-size: var(--byo-font-size-16);
+  font-weight: var(--byo-font-weight-bold);
+  color: var(--byo-color-text-default);
   line-height: 1.2;
 }
 .byo-fact-value a {
@@ -737,39 +1100,40 @@ body {
   line-height: 0;
 }
 .byo-star-btn svg {
-  stroke: var(--byo-ink);
+  stroke: var(--byo-color-icon-default);
 }
 .byo-stars-value {
-  margin-left: 8px;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--byo-ink);
+  margin-left: var(--byo-stars-value-margin);
+  font-size: var(--byo-font-size-14);
+  font-weight: var(--byo-font-weight-extrabold);
+  color: var(--byo-color-text-default);
 }
 
 /* ---- Tabs ---------------------------------------------------------------- */
 .byo-tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--byo-space-2);
+  margin-bottom: var(--byo-space-4);
 }
 .byo-tab {
   flex: 1;
-  padding: 10px 8px;
-  border-radius: 999px;
+  padding: var(--byo-space-10px) var(--byo-space-2);
+  border-radius: var(--byo-radius-pill);
   border: 2px solid var(--byo-outline-color);
-  background: var(--byo-paper);
-  color: var(--byo-muted);
-  font-size: 13px;
-  font-weight: 800;
+  background: var(--byo-color-bg-surface);
+  color: var(--byo-color-text-muted);
+  font-size: var(--byo-font-size-13);
+  font-weight: var(--byo-font-weight-extrabold);
   cursor: pointer;
 }
 .byo-tab.is-active {
   background: var(--byo-sage);
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
   box-shadow: var(--byo-shadow-sm);
 }
 .byo-tabpanel {
-  min-height: 60px;
+  position: relative;
+  min-height: var(--byo-space-15);
 }
 
 /* ---- Buttons ------------------------------------------------------------- */
@@ -780,27 +1144,30 @@ body {
   gap: 8px;
   width: 100%;
   padding: 15px;
-  border-radius: 999px;
+  border-radius: var(--byo-radius-pill);
   border: var(--byo-outline) solid var(--byo-outline-color);
   background: var(--byo-wine-ink);
-  color: #fff;
-  font-size: 15.5px;
-  font-weight: 800;
+  color: var(--byo-color-text-on-emerald);
+  font-size: var(--byo-cta-font-size);
+  font-weight: var(--byo-font-weight-extrabold);
   cursor: pointer;
   box-shadow: var(--byo-shadow);
   text-decoration: none;
+  transition:
+    transform var(--byo-duration-fast) ease,
+    box-shadow var(--byo-duration-fast) ease;
 }
 .byo-cta-secondary {
-  background: var(--byo-paper);
-  color: var(--byo-ink);
+  background: var(--byo-color-bg-surface);
+  color: var(--byo-color-text-default);
 }
 .byo-cta-gold {
   background: var(--byo-gold);
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
 }
 .byo-cta-sage {
   background: var(--byo-sage);
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
 }
 
 /* ---- Empty state --------------------------------------------------------- */
@@ -809,8 +1176,8 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 8px;
-  padding: 12px 20px 28px;
+  gap: var(--byo-space-2);
+  padding: var(--byo-space-3) var(--byo-space-5) var(--byo-space-7);
 }
 .byo-empty-art {
   width: 100%;
@@ -818,25 +1185,25 @@ body {
   border-radius: var(--radius-container, 20px);
   border: var(--byo-outline) solid var(--byo-outline-color);
   box-shadow: var(--byo-shadow);
-  margin-bottom: 14px;
+  margin-bottom: var(--byo-space-14px);
   display: block;
 }
 .byo-empty-title {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: 22px;
-  color: var(--byo-ink);
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-22);
+  color: var(--byo-color-text-default);
 }
 
 /* ---- Note editor + cellar cards ------------------------------------------ */
 .byo-note {
   width: 100%;
   min-height: 84px;
-  padding: 12px;
+  padding: var(--byo-space-3);
   border-radius: var(--radius-element, 14px);
   border: 2px solid var(--byo-outline-color);
-  background: var(--byo-paper);
-  color: var(--byo-ink);
+  background: var(--byo-color-bg-surface);
+  color: var(--byo-color-text-default);
   font: inherit;
   resize: vertical;
 }
@@ -845,12 +1212,12 @@ body {
   outline-offset: 2px;
 }
 .byo-cellar-card {
-  padding: 16px;
+  padding: var(--byo-space-4);
   border-radius: var(--radius-container, 20px);
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
 }
 .byo-cellar-card + .byo-cellar-card {
-  margin-top: 14px;
+  margin-top: var(--byo-space-14px);
 }
 .byo-cellar-head {
   display: flex;
@@ -860,17 +1227,17 @@ body {
   margin-bottom: 10px;
 }
 .byo-cellar-title {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: 17px;
-  color: var(--byo-ink);
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-17);
+  color: var(--byo-color-text-default);
   text-decoration: none;
   line-height: 1.15;
 }
 .byo-cellar-meta {
-  font-size: 12.5px;
-  color: var(--byo-muted);
-  font-weight: 600;
+  font-size: var(--byo-font-size-12p5);
+  color: var(--byo-color-text-muted);
+  font-weight: var(--byo-font-weight-semibold);
   margin-top: 3px;
 }
 .byo-iconbtn {
@@ -879,12 +1246,12 @@ body {
   height: 40px;
   border: 2px solid var(--byo-outline-color);
   border-radius: 12px;
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--byo-ink);
+  color: var(--byo-color-icon-default);
 }
 
 /* ---- Scan flow ----------------------------------------------------------- */
@@ -898,21 +1265,283 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--byo-space-10px);
   text-align: center;
-  padding: 20px;
+  padding: var(--byo-viewfinder-padding);
   overflow: hidden;
-  box-shadow: var(--byo-shadow);
 }
-.byo-viewfinder img {
-  width: 78%;
+
+/* ---- AI Chat Landing ---------------------------------------------------- */
+
+.byo-chat-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.byo-chat-hero-art {
+  display: block;
+  width: 100%;
   height: auto;
+  max-height: 200px;
+  object-fit: cover;
+  object-position: center 28%;
 }
+
+.byo-chat-hero-content {
+  padding: 0 0 var(--byo-space-6);
+  text-align: center;
+}
+
+.byo-chat-eyebrow {
+  font-size: var(--byo-font-size-11);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--byo-color-text-emerald);
+  font-weight: var(--byo-font-weight-extrabold);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--byo-space-2);
+}
+
+.byo-chat-eyebrow::before,
+.byo-chat-eyebrow::after {
+  content: '';
+  width: var(--byo-space-5);
+  height: var(--byo-border);
+  background: var(--byo-color-text-emerald);
+  border-radius: 1px;
+  opacity: var(--byo-opacity-medium);
+}
+
+.byo-chat-title {
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-36);
+  line-height: var(--byo-line-height-tight);
+  letter-spacing: var(--byo-letter-spacing-tighter);
+  color: var(--byo-color-text-default);
+  margin: 0;
+}
+
+.byo-chat-sub {
+  font-size: var(--byo-font-size-15);
+  line-height: var(--byo-line-height-body);
+  color: var(--byo-color-text-subtle);
+  font-weight: var(--byo-font-weight-semibold);
+  margin: 8px 0 0;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Bar counter */
+.byo-bar-counter {
+  padding: var(--byo-space-22) 0 var(--byo-space-6);
+}
+
+/* Quick action pills — prompt starters */
+.byo-quick-actions {
+  display: flex;
+  gap: var(--byo-space-2);
+  flex-wrap: wrap;
+  margin-top: var(--byo-space-4);
+}
+
+.byo-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--byo-space-5px);
+  padding: var(--byo-chip-padding);
+  border-radius: var(--byo-radius-pill);
+  border: 2px solid var(--byo-outline-color);
+  background: rgba(255,255,255,0.92);
+  color: var(--byo-color-text-default);
+  font-size: var(--byo-font-size-12);
+  font-weight: var(--byo-font-weight-bold);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--byo-shadow-color);
+  transition: transform var(--byo-duration-fast) ease, box-shadow var(--byo-duration-fast) ease;
+  backdrop-filter: blur(4px);
+}
+
+.byo-quick-pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--byo-shadow-color);
+}
+
+.byo-quick-pill svg {
+  flex-shrink: 0;
+}
+
+/* Category coaster buttons */
+.byo-coasters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.byo-coaster {
+  display: flex;
+  align-items: center;
+  gap: var(--byo-coaster-gap);
+  padding: var(--byo-coaster-padding);
+  border-radius: var(--radius-element, 14px);
+  border: var(--byo-outline) solid var(--byo-outline-color);
+  box-shadow: var(--byo-shadow);
+  background: var(--byo-color-bg-surface);
+  color: var(--byo-color-text-default);
+  cursor: pointer;
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-14);
+  transition:
+    transform var(--byo-duration-medium) var(--byo-ease-bounce),
+    box-shadow var(--byo-duration-medium) ease;
+  text-align: left;
+}
+
+.byo-coaster:active {
+  transform: var(--byo-transform-press);
+  box-shadow: var(--byo-shadow-sm);
+}
+
+.byo-coaster-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--byo-coaster-badge-size);
+  height: var(--byo-coaster-badge-size);
+  border-radius: var(--byo-coaster-badge-radius);
+  border: 2px solid var(--byo-outline-color);
+}
+
+.byo-coaster[data-category="pairings"] .byo-coaster-badge { background: var(--byo-gold-soft); }
+.byo-coaster[data-category="recommend"] .byo-coaster-badge { background: var(--byo-lime); }
+.byo-coaster[data-category="learn"] .byo-coaster-badge { background: var(--byo-mint); }
+.byo-coaster[data-category="cellar"] .byo-coaster-badge { background: var(--byo-sage); }
+
+.byo-coaster.is-active {
+  background: var(--byo-ink);
+  color: var(--byo-color-bg-page);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--byo-shadow-color);
+}
+
+.byo-coaster.is-active .byo-coaster-badge {
+  background: var(--byo-color-bg-page);
+}
+
+.byo-coaster.is-active[data-category="pairings"] .byo-coaster-badge { color: #6f5216; }
+.byo-coaster.is-active[data-category="recommend"] .byo-coaster-badge { color: #3b5b00; }
+.byo-coaster.is-active[data-category="learn"] .byo-coaster-badge { color: #046049; }
+.byo-coaster.is-active[data-category="cellar"] .byo-coaster-badge { color: #2a3a2a; }
+
+/* Suggestion cards with category-driven colours */
+.byo-suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--byo-space-3);
+}
+
+.byo-suggestion-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.byo-suggestion-heading {
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-17);
+  line-height: var(--byo-line-height-snug);
+}
+
+.byo-suggestion-desc {
+  font-size: var(--byo-font-size-12);
+  font-weight: var(--byo-font-weight-semibold);
+  color: rgba(10, 10, 10, 0.7);
+}
+
+/* Base suggestion card (ClickableCard wrapper) */
+.byo-suggestion-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--byo-suggestion-min-height);
+  padding: var(--byo-suggestion-padding);
+  border-radius: var(--byo-radius-container);
+  border: var(--byo-border-thick) solid var(--byo-color-border-default);
+  box-shadow: var(--byo-surface-shadow);
+  color: var(--byo-color-text-default);
+  overflow: hidden;
+  transition:
+    transform var(--byo-duration-slow) var(--byo-ease-bounce),
+    box-shadow var(--byo-duration-slow) ease;
+}
+
+.byo-suggestion-card:active {
+  transform: var(--byo-transform-press);
+  box-shadow: 3px 3px 0 var(--byo-color-border-default);
+}
+
+.byo-suggestion-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .byo-suggestion-card:hover {
+    transform: var(--byo-transform-lift);
+    box-shadow: var(--byo-elevation-shadow-lg);
+  }
+}
+
+/* Suggestion card colour variants */
+.byo-sg-pairings { background: var(--byo-gold-soft); }
+.byo-sg-recommend { background: var(--byo-lime); }
+.byo-sg-learn { background: var(--byo-mint); }
+.byo-sg-cellar { background: var(--byo-sage); }
+
+/* Tip sticker */
+.byo-tip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--byo-tip-gap);
+  padding: var(--byo-tip-padding);
+  border-radius: var(--radius-element, 14px);
+  border: var(--byo-outline) solid var(--byo-outline-color);
+  box-shadow: var(--byo-shadow-sm);
+  background: var(--byo-color-bg-surface);
+  font-size: var(--byo-tip-font-size);
+  font-weight: var(--byo-font-weight-semibold);
+  color: var(--byo-color-text-muted);
+}
+
+.byo-tip svg {
+  flex-shrink: 0;
+  color: var(--byo-color-text-emerald);
+}
+
+/* Astryx composer overrides */
+.byo-bar-counter .astryx-chat-composer > div:first-child {
+  border-radius: 14px;
+  gap: 4px;
+}
+
+.byo-bar-counter .astryx-chat-composer > div:first-child > div:last-child {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+
 .byo-viewfinder .byo-corner {
   position: absolute;
-  width: 30px;
-  height: 30px;
-  border: 4px solid var(--byo-ink);
+  width: var(--byo-viewfinder-corner-size);
+  height: var(--byo-viewfinder-corner-size);
+  border: var(--byo-viewfinder-corner-border) solid var(--byo-color-border-default);
 }
 .byo-viewfinder .tl {
   top: 16px;
@@ -943,19 +1572,19 @@ body {
   border-radius: 0 0 6px 0;
 }
 .byo-scan-hint {
-  font-size: 13.5px;
+  font-size: var(--byo-font-size-13p5);
   color: #33402d;
-  font-weight: 700;
-  line-height: 1.5;
+  font-weight: var(--byo-font-weight-bold);
+  line-height: var(--byo-line-height-body);
 }
 .byo-shutter {
   width: 68px;
   height: 68px;
-  border-radius: 50%;
+  border-radius: var(--byo-radius-circle);
   background: var(--byo-wine);
   border: var(--byo-outline) solid var(--byo-outline-color);
   box-shadow: var(--byo-shadow);
-  margin: 18px auto 6px;
+  margin: var(--byo-space-18) auto var(--byo-space-6px);
   cursor: pointer;
   display: block;
 }
@@ -964,8 +1593,8 @@ body {
   height: 44px;
   border: 5px solid rgba(32, 28, 23, 0.2);
   border-top-color: var(--byo-ink);
-  border-radius: 50%;
-  animation: byo-spin 800ms linear infinite;
+  border-radius: var(--byo-radius-circle);
+  animation: byo-spin var(--byo-duration-800) linear infinite;
 }
 @keyframes byo-spin {
   to {
@@ -978,14 +1607,14 @@ body {
   border-radius: var(--radius-container, 20px);
   border: var(--byo-outline) solid var(--byo-outline-color);
   overflow: hidden;
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
   box-shadow: var(--byo-shadow);
 }
 .byo-setting {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--byo-space-3);
   padding: 15px 16px;
   border-bottom: 2px solid var(--byo-outline-color);
 }
@@ -993,26 +1622,26 @@ body {
   border-bottom: 0;
 }
 .byo-setting-title {
-  font-weight: 800;
-  font-size: 14.5px;
-  color: var(--byo-ink);
+  font-weight: var(--byo-font-weight-extrabold);
+  font-size: var(--byo-font-size-14p5);
+  color: var(--byo-color-text-default);
 }
 .byo-setting-sub {
-  font-size: 12px;
-  color: var(--byo-muted);
-  font-weight: 600;
+  font-size: var(--byo-font-size-12);
+  color: var(--byo-color-text-muted);
+  font-weight: var(--byo-font-weight-semibold);
   margin-top: 2px;
 }
 .byo-switch {
   flex-shrink: 0;
   width: 50px;
   height: 28px;
-  border-radius: 999px;
+  border-radius: var(--byo-radius-pill);
   border: 2px solid var(--byo-outline-color);
   background: var(--byo-track);
   position: relative;
   cursor: pointer;
-  transition: background 140ms ease;
+  transition: background var(--byo-duration-normal) ease;
 }
 .byo-switch.on {
   background: var(--byo-sage);
@@ -1026,7 +1655,7 @@ body {
   border-radius: 50%;
   background: #fff;
   border: 2px solid var(--byo-outline-color);
-  transition: left 140ms ease;
+  transition: left var(--byo-duration-normal) ease;
 }
 .byo-switch.on i {
   left: 24px;
@@ -1034,21 +1663,21 @@ body {
 .byo-profile {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px;
+  gap: var(--byo-profile-gap);
+  padding: var(--byo-profile-padding);
   border-radius: var(--radius-container, 20px);
   border: var(--byo-outline) solid var(--byo-outline-color);
   box-shadow: var(--byo-shadow);
   background: var(--byo-sage);
-  margin-bottom: 20px;
+  margin-bottom: var(--byo-space-5);
 }
 .byo-profile-avatar {
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+  width: var(--byo-profile-avatar-size);
+  height: var(--byo-profile-avatar-size);
+  border-radius: var(--byo-radius-circle);
   border: var(--byo-outline) solid var(--byo-outline-color);
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -1060,117 +1689,117 @@ body {
   object-fit: cover;
 }
 .byo-profile-name {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--byo-ink);
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-20);
+  color: var(--byo-color-text-default);
 }
 .byo-profile-sub {
-  font-size: 13px;
+  font-size: var(--byo-font-size-13);
   color: #33402d;
-  font-weight: 700;
+  font-weight: var(--byo-font-weight-bold);
 }
 
 /* ---- Search + filter chips ----------------------------------------------- */
 .byo-search {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  border-radius: 999px;
+  gap: var(--byo-search-gap);
+  padding: var(--byo-search-padding);
+  border-radius: var(--byo-radius-pill);
   border: var(--byo-outline) solid var(--byo-outline-color);
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
   box-shadow: var(--byo-shadow-sm);
-  margin-bottom: 16px;
+  margin-bottom: var(--byo-space-4);
 }
 .byo-search input {
   flex: 1;
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 600;
-  color: var(--byo-ink);
+  font-weight: var(--byo-font-weight-semibold);
+  color: var(--byo-color-text-default);
   outline: none;
 }
 .byo-search svg {
-  color: var(--byo-ink);
+  color: var(--byo-color-icon-default);
   flex-shrink: 0;
 }
 .byo-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: var(--byo-space-2);
+  margin-bottom: var(--byo-space-18);
 }
 .byo-chip {
-  padding: 7px 14px;
-  border-radius: 999px;
+  padding: var(--byo-chip-padding);
+  border-radius: var(--byo-radius-pill);
   border: 2px solid var(--byo-outline-color);
-  background: var(--byo-paper);
-  color: var(--byo-ink);
-  font-size: 13px;
-  font-weight: 700;
+  background: var(--byo-color-bg-surface);
+  color: var(--byo-color-text-default);
+  font-size: var(--byo-font-size-13);
+  font-weight: var(--byo-font-weight-bold);
   cursor: pointer;
 }
 .byo-chip.on {
   background: var(--byo-ink);
-  color: var(--byo-cream);
+  color: var(--byo-color-bg-page);
 }
 
 /* ---- Tasting steps ------------------------------------------------------- */
 .byo-step {
   display: flex;
-  gap: 14px;
-  padding: 18px;
+  gap: var(--byo-step-gap);
+  padding: var(--byo-step-padding);
   border-radius: var(--radius-container, 20px);
-  background: var(--byo-paper);
+  background: var(--byo-color-bg-surface);
 }
 .byo-step + .byo-step {
-  margin-top: 14px;
+  margin-top: var(--byo-step-gap);
 }
 .byo-step-num {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: var(--byo-step-num-size);
+  height: var(--byo-step-num-size);
+  border-radius: var(--byo-radius-circle);
   border: var(--byo-outline) solid var(--byo-outline-color);
   background: var(--byo-gold);
   color: var(--byo-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: 18px;
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-18);
 }
 .byo-step-title {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: 19px;
+  font-family: var(--byo-font-family-display);
+  font-weight: var(--byo-font-weight-bold);
+  font-size: var(--byo-font-size-19);
   margin-bottom: 4px;
 }
 .byo-step-body {
-  font-size: 14.5px;
+  font-size: var(--byo-font-size-14p5);
   line-height: 1.55;
-  color: var(--byo-ink);
+  color: var(--byo-color-text-default);
 }
 
 /* ---- Accordion ----------------------------------------------------------- */
 .byo-ac {
   border: 2px solid var(--byo-outline-color);
   border-radius: var(--radius-element, 14px);
-  background: var(--byo-paper);
-  margin-bottom: 12px;
+  background: var(--byo-color-bg-surface);
+  margin-bottom: var(--byo-space-3);
   overflow: hidden;
 }
 .byo-ac > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--byo-space-2);
   padding: 15px 16px;
-  font-weight: 800;
-  font-size: 15px;
+  font-weight: var(--byo-font-weight-extrabold);
+  font-size: var(--byo-font-size-15);
   cursor: pointer;
   list-style: none;
 }
@@ -1181,51 +1810,51 @@ body {
   transform: rotate(180deg);
 }
 .byo-ac > summary svg {
-  transition: transform 160ms ease;
-  color: var(--byo-ink);
+  transition: transform var(--byo-duration-medium) ease;
+  color: var(--byo-color-icon-default);
 }
 .byo-ac-body {
-  padding: 0 16px 16px;
+  padding: var(--byo-ac-body-padding);
 }
 
 /* ---- Toast --------------------------------------------------------------- */
 .byo-toast-wrap {
   position: absolute;
-  bottom: calc(var(--byo-nav-height) + 18px);
+  bottom: calc(var(--byo-nav-height) + var(--byo-space-18));
   left: 0;
   right: 0;
   width: 100%;
-  padding: 0 18px;
+  padding: 0 var(--byo-space-18);
   z-index: 60;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--byo-space-2);
   pointer-events: none;
 }
 .byo-toast {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--byo-toast-gap);
   background: var(--byo-ink);
   color: #fff;
-  border-radius: 999px;
+  border-radius: var(--byo-radius-pill);
   padding: 13px 18px;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--byo-toast-font-size);
+  font-weight: var(--byo-font-weight-bold);
   border: 2px solid var(--byo-outline-color);
   box-shadow: var(--byo-shadow);
 }
 .byo-toast-action {
   margin-left: auto;
   color: var(--byo-gold);
-  font-weight: 800;
+  font-weight: var(--byo-font-weight-extrabold);
 }
 .byo-toast-x {
   background: none;
   border: 0;
   color: #fff;
-  opacity: 0.7;
+  opacity: var(--byo-opacity-subtle);
   cursor: pointer;
   line-height: 0;
   padding: 2px;
@@ -1291,7 +1920,9 @@ body {
 
 /* Staggered entrance for page content */
 .byo-app-body > * {
-  animation: byo-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  padding-left: 0;
+  padding-right: 0;
+  animation: byo-rise var(--byo-duration-460) var(--byo-ease-rise) both;
 }
 .byo-app-body > *:nth-child(1) {
   animation-delay: 0ms;
@@ -1320,7 +1951,7 @@ body {
 @media (hover: hover) {
   .byo-row.byo-press:hover,
   .byo-sticker.byo-press:hover {
-    transform: translate(-2px, -2px);
+    transform: var(--byo-transform-lift);
     box-shadow: var(--byo-shadow) !important;
   }
   .byo-cta:hover {
@@ -1328,22 +1959,17 @@ body {
     box-shadow: var(--byo-shadow-lg);
   }
 }
-.byo-cta {
-  transition:
-    transform 140ms ease,
-    box-shadow 140ms ease;
-}
 .byo-cta:active {
-  transform: translate(3px, 3px);
+  transform: var(--byo-transform-press);
   box-shadow: var(--byo-shadow-sm) !important;
 }
 
 /* Star rating pop when selected */
 .byo-star-btn {
-  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform var(--byo-duration-medium) var(--byo-ease-bounce);
 }
 .byo-star-btn:active {
-  transform: scale(1.25);
+  transform: var(--byo-transform-scale-active);
 }
 
 /* Reduced-motion: respect the user's preference */
